@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Edit Employee</title>
+  <%- include('cdn.ejs') %>
+  <style>
+    body { background: #f6f8fa; }
+    .card { box-shadow: 0 6px 18px rgba(31,41,55,0.08); border-radius: 12px; }
+    .required::after { content: " *"; color: #d00; }
+  </style>
+</head>
+<body>
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6">
+        <div class="card p-4">
+          <h4 class="mb-3 text-center text-primary">Edit Employee</h4>
+
+          <!-- ✅ Use emp values for editing -->
+          <form id="employeeForm" name="employeeForm" action="/updateemp/<%= emp ? emp._id : '' %>" method="post">
+            
+            <div class="mb-3">
+              <label for="employeeId" class="form-label required">Employee ID</label>
+              <input type="text" class="form-control" id="employeeId" name="employeeId"
+                     value="<%= emp?.employeeId || '' %>" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="fullName" class="form-label required">Full Name</label>
+              <input type="text" class="form-control" id="fullName" name="fullName"
+                     value="<%= emp?.fullName || '' %>" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label required">Email</label>
+              <input type="email" class="form-control" id="email" name="email"
+                     value="<%= emp?.email || '' %>" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="phone" class="form-label">Phone</label>
+              <input type="tel" class="form-control" id="phone" name="phone"
+                     value="<%= emp?.phone || '' %>">
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="department" class="form-label">Department</label>
+                <select class="form-select" id="department" name="department">
+                  <option value="">Choose...</option>
+                  <option <%= emp?.department === 'Engineering' ? 'selected' : '' %>>Engineering</option>
+                  <option <%= emp?.department === 'Design' ? 'selected' : '' %>>Design</option>
+                  <option <%= emp?.department === 'HR' ? 'selected' : '' %>>HR</option>
+                  <option <%= emp?.department === 'Sales' ? 'selected' : '' %>>Sales</option>
+                </select>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="position" class="form-label">Position</label>
+                <input type="text" class="form-control" id="position" name="position"
+                       value="<%= emp?.position || '' %>">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="dateOfJoining" class="form-label">Date of Joining</label>
+              <input type="date" class="form-control" id="dateOfJoining" name="dateOfJoining"
+                     value="<%= emp?.dateOfJoining ? new Date(emp.dateOfJoining).toISOString().split('T')[0] : '' %>">
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <small class="text-muted">All <span class="text-danger">*</span> fields are required</small>
+              <div>
+                <a href="/empdata" class="btn btn-secondary me-2">Cancel</a>
+                <button type="submit" class="btn btn-success">Update</button>
+              </div>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
